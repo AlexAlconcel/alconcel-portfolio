@@ -73,6 +73,26 @@ button { font: inherit; }
 
 .sidebar-name { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 
+.sidebar-name-with-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-name-with-logo:hover {
+  opacity: 0.8;
+}
+
+.sidebar-logo {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex-shrink: 0;
+}
+
 .sidebar-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 0 10px; }
 
 .sidebar-resume, .mobile-bar, .scrim { display: none; }
@@ -1562,14 +1582,14 @@ a.row:hover .thumb {
 }
 
 /* Tooltip for sidebar-name (bottom position) */
-.sidebar-name[data-tooltip]::before {
+.sidebar-name-with-logo[data-tooltip]::before {
   bottom: auto;
   top: calc(100% + 8px);
   transform: translateX(-50%) translateY(-4px);
   left: 50%;
 }
 
-.sidebar-name[data-tooltip]::after {
+.sidebar-name-with-logo[data-tooltip]::after {
   bottom: auto;
   top: calc(100% + 2px);
   transform: translateX(-50%) translateY(-2px);
@@ -1578,8 +1598,8 @@ a.row:hover .thumb {
   left: 50%;
 }
 
-.sidebar-name[data-tooltip]:hover::before,
-.sidebar-name[data-tooltip]:hover::after {
+.sidebar-name-with-logo[data-tooltip]:hover::before,
+.sidebar-name-with-logo[data-tooltip]:hover::after {
   transform: translateX(-50%) translateY(0);
 }
 

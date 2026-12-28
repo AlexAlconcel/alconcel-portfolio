@@ -24,7 +24,7 @@ export const NICHE = {
 
 export const METRICS = [
   { value: "05", label: "Projects shipped" },
-  { value: "2023", label: "Started coding" },
+  { value: "2021", label: "Started coding" },
   { value: "BSIT", label: "Current study" },
 ];
 
@@ -184,6 +184,8 @@ export const PROJECTS: Project[] = [
       "Transaction management",
       "Reports and analytics",
       "Role-based access control",
+      "Student progress viewing",
+      "Student/Masterlist/Section management",
     ],
     techStack: [
       { category: "Frontend", items: ["Tailwind CSS", "JavaScript", "HTML and CSS"] },

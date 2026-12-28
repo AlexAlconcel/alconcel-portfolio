@@ -98,7 +98,10 @@ export function Sidebar() {
       <aside className={`sidebar${open ? " is-open" : ""}`}>
         <div className="sidebar-panel">
           <div className="sidebar-top">
-            <Link href="/" className="sidebar-name" data-tooltip="Back to home">{NAME}</Link>
+            <Link href="/" className="sidebar-name-with-logo" data-tooltip="Back to home">
+              <img src="/logo.svg" alt="Logo" className="sidebar-logo" />
+              <span className="sidebar-name">{NAME}</span>
+            </Link>
             <button 
               type="button" 
               className="icon-btn sidebar-resume" 
