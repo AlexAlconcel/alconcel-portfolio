@@ -2,8 +2,15 @@
 
 import { useEffect, useState } from "react";
 
+interface ContributionData {
+  totalContributions: number;
+  year: number;
+}
+
 export function GitHubContributions({ username }: { username: string }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [contributionData, setContributionData] = useState<ContributionData | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // Check the current theme
@@ -33,6 +40,49 @@ export function GitHubContributions({ username }: { username: string }) {
     };
   }, []);
 
+  useEffect(() => {
+    // Fetch contribution data from GitHub
+    const fetchContributions = async () => {
+      try {
+        setLoading(true);
+        
+        // Using GitHub's GraphQL API through a proxy service
+        const response = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`);
+        
+        if (!response.ok) {
+          throw new Error('Failed to fetch contributions');
+        }
+        
+        const data = await response.json();
+        
+        // Calculate total contributions from the data
+        const total = data.total?.lastYear || 0;
+        const currentYear = new Date().getFullYear();
+        
+        setContributionData({
+          totalContributions: total,
+          year: currentYear
+        });
+      } catch (error) {
+        console.error('Error fetching GitHub contributions:', error);
+        // Set default values on error
+        setContributionData({
+          totalContributions: 0,
+          year: new Date().getFullYear()
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchContributions();
+    
+    // Refresh every 30 minutes
+    const interval = setInterval(fetchContributions, 1800000);
+    
+    return () => clearInterval(interval);
+  }, [username]);
+
   // Use green theme for both light and dark modes
   const gitHubTheme = isDarkMode ? 'green' : 'default';
   
@@ -41,6 +91,23 @@ export function GitHubContributions({ username }: { username: string }) {
 
   return (
     <div className="github-contributions-wrapper">
+      <div className="github-contributions-stats">
+        {loading ? (
+          <div className="github-stat-skeleton">
+            <div className="skeleton-box" />
+          </div>
+        ) : (
+          <div className="github-stat">
+            <span className="github-stat-value">
+              {contributionData?.totalContributions.toLocaleString() || '0'}
+            </span>
+            <span className="github-stat-label">
+              contributions in the last year
+            </span>
+          </div>
+        )}
+      </div>
+      
       <div className="github-contributions-container">
         <img
           src={`https://ghchart.rshah.org/${gitHubTheme}/${username}?ts=${cacheTimestamp}`}
@@ -56,6 +123,7 @@ export function GitHubContributions({ username }: { username: string }) {
           }}
         />
       </div>
+      
       <div className="github-contributions-footer">
         <span className="github-contributions-text">
           Contributions on{' '}
