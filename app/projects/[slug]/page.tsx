@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { NavIcons } from "@/components/icons";
 import { Page, PageHeader } from "@/components/page";
+import { ProjectCarousel } from "@/components/project-carousel";
 import { PROJECTS, getProject } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -27,10 +29,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       />
 
       <div className="stack-v gap-40">
-        {project.tag && (
-          <div style={{ padding: "16px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
-            <span className="chip chip-light">{project.tag}</span>
-          </div>
+        {/* Project Link and Tag */}
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", padding: "16px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+          {project.tag && <span className="chip chip-light">{project.tag}</span>}
+          {project.href && (
+            <a href={project.href} target="_blank" rel="noreferrer" className="chip chip-dark" style={{ textDecoration: "none" }}>
+              <NavIcons.arrowUpRight />
+              Visit Live Site
+            </a>
+          )}
+        </div>
+
+        {/* Project Screenshots Carousel */}
+        {project.images && project.images.length > 0 && (
+          <section className="stack-v gap-16">
+            <h2 className="label">Screenshots</h2>
+            <ProjectCarousel images={project.images} projectName={project.title} />
+          </section>
         )}
 
         {project.details?.length ? (

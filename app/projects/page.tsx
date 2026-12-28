@@ -17,7 +17,11 @@ export default function ProjectsPage() {
       <div className="stack-v">
         {PROJECTS.map((p) => (
           <Link key={p.slug} href={`/projects/${p.slug}`} className="row">
-            <div className="thumb" />
+            {p.images && p.images.length > 0 ? (
+              <img src={p.images[0]} alt="" className="thumb" />
+            ) : (
+              <div className="thumb" />
+            )}
             <div className="row-body">
               <span className="row-title">{p.title}</span>
               <span className="row-sub">{p.summary}</span>

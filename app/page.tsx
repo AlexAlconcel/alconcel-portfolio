@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Page } from "@/components/page";
+import { TechIcon } from "@/components/tech-icon";
 import {
   HEADLINE, INTRO, LOCATION, METRICS, NAME, NICHE, PROJECTS, ROLE, STACK,
 } from "@/lib/data";
@@ -53,7 +54,11 @@ export default function Home() {
           <div className="stack-v">
             {PROJECTS.map((p) => (
               <Link key={p.slug} href={`/projects/${p.slug}`} className="row">
-                <div className="thumb" />
+                {p.images && p.images.length > 0 ? (
+                  <img src={p.images[0]} alt="" className="thumb" />
+                ) : (
+                  <div className="thumb" />
+                )}
                 <div className="row-body">
                   <span className="row-title">{p.title}</span>
                   <span className="row-sub">{p.summary}</span>
@@ -71,10 +76,17 @@ export default function Home() {
           <Link href="/stack" className="count">View all</Link>
         </div>
         <div className="stack-v">
-          {STACK.map((g) => (
+          {STACK.slice(0, 3).map((g) => (
             <div key={g.category} className="kv">
               <span>{g.category}</span>
-              <span>{g.items.join(", ")}</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {g.items.map((item) => (
+                  <div key={item.name} className="tech-item">
+                    <TechIcon icon={item.icon} color={item.color} size={16} />
+                    <span style={{ fontSize: 14 }}>{item.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>

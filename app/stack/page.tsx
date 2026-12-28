@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Page, PageHeader } from "@/components/page";
+import { TechIcon } from "@/components/tech-icon";
 import { STACK } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Stack" };
@@ -19,8 +20,9 @@ export default function StackPage() {
             <h2 className="label">{g.category}</h2>
             <div className="stack-v">
               {g.items.map((item) => (
-                <div key={item} className="row">
-                  <span className="row-title">{item}</span>
+                <div key={item.name} className="tech-row">
+                  <TechIcon icon={item.icon} color={item.color} size={28} />
+                  <span className="row-title">{item.name}</span>
                 </div>
               ))}
             </div>

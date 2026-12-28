@@ -55,10 +55,68 @@ export const WORK: WorkEntry[] = [
   },
 ];
 
-export const STACK: { category: string; items: string[] }[] = [
-  { category: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS", "Responsive web design", "Next.js", "TypeScript"] },
-  { category: "Backend", items: ["PHP", "Laravel", "Node.js", "MySQL", "Database design"] },
-  { category: "Tools", items: ["Git", "GitHub", "VS Code", "XAMPP", "Vercel"] },
+export type StackItem = {
+  name: string;
+  icon: string; // Simple Icons slug or custom icon identifier
+  color: string; // Brand color for the icon
+};
+
+export const STACK: { category: string; items: StackItem[] }[] = [
+  { 
+    category: "Programming Languages", 
+    items: [
+      { name: "PHP", icon: "php", color: "#777BB4" },
+      { name: "JavaScript", icon: "javascript", color: "#F7DF1E" },
+      { name: "Python", icon: "python", color: "#3776AB" },
+      { name: "Dart", icon: "dart", color: "#0175C2" },
+      { name: "Java", icon: "openjdk", color: "#437291" },
+      { name: "C#", icon: "csharp", color: "#239120" },
+      { name: "C++", icon: "cplusplus", color: "#00599C" },
+    ] 
+  },
+  { 
+    category: "Frontend", 
+    items: [
+      { name: "HTML5", icon: "html5", color: "#E34F26" },
+      { name: "CSS3", icon: "css3", color: "#1572B6" },
+      { name: "JavaScript", icon: "javascript", color: "#F7DF1E" },
+      { name: "Next.js", icon: "nextdotjs", color: "#000000" },
+      { name: "TypeScript", icon: "typescript", color: "#3178C6" },
+    ] 
+  },
+  { 
+    category: "Frameworks", 
+    items: [
+      { name: "Laravel", icon: "laravel", color: "#FF2D20" },
+      { name: "CodeIgniter", icon: "codeigniter", color: "#EF4223" },
+      { name: "Bootstrap", icon: "bootstrap", color: "#7952B3" },
+      { name: "Tailwind CSS", icon: "tailwindcss", color: "#06B6D4" },
+    ] 
+  },
+  { 
+    category: "Database", 
+    items: [
+      { name: "MySQL", icon: "mysql", color: "#4479A1" },
+      { name: "SQLite", icon: "sqlite", color: "#003B57" },
+    ] 
+  },
+  { 
+    category: "Development Tools", 
+    items: [
+      { name: "VS Code", icon: "vscode", color: "#007ACC" },
+      { name: "XAMPP", icon: "xampp", color: "#FB7A24" },
+      { name: "Git", icon: "git", color: "#F05032" },
+      { name: "Figma", icon: "figma", color: "#F24E1E" },
+    ] 
+  },
+  { 
+    category: "AI-Assisted Programming Tools", 
+    items: [
+      { name: "Claude", icon: "anthropic", color: "#D97757" },
+      { name: "Cursor", icon: "cursor", color: "#000000" },
+      { name: "Antigravity", icon: "antigravity", color: "#6366F1" },
+    ] 
+  },
 ];
 
 export type LinkItem = { label: string; href: string; detail?: string; icon: IconName };
@@ -98,6 +156,15 @@ export const PROJECTS: Project[] = [
     title: "CREST",
     summary: "Web-based Property Management System and Point-of-Sale Simulation System",
     tag: "Web app",
+    href: "https://cvsucrest.com/",
+    images: [
+      "/projects/crest-1.png",
+      "/projects/crest-2.png",
+      "/projects/crest-3.png",
+      "/projects/crest-4.png",
+      "/projects/crest-5.png",
+      "/projects/crest-6.png"
+    ],
     details: [
       "A PMS and POS simulation for Cavite State University – Silang Campus DTHM, where students and professors practice hotel property management and restaurant point-of-sale operations.",
     ],
@@ -121,6 +188,13 @@ export const PROJECTS: Project[] = [
     title: "KixClicks",
     summary: "Korean-Inspired Photobooth Web Application",
     tag: "Web app",
+    href: "https://kixclicks.vercel.app/",
+    images: [
+      "/projects/kixclicks-1.png",
+      "/projects/kixclicks-2.png",
+      "/projects/kixclicks-3.png",
+      "/projects/kixclicks-4.png"
+    ],
     details: [
       "A photobooth with Korean-inspired four-cut layouts and a retro, vintage look. Capture photos, customize your strip, then download or print it.",
     ],
