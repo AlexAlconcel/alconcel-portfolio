@@ -20,10 +20,6 @@ export default function Home() {
           </div>
         </div>
 
-        <h1 className="page-title">
-          {HEADLINE.lead} <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontWeight: 400 }}>{HEADLINE.emphasis}</span>
-        </h1>
-
         <p className="lead">
           {INTRO} <Link href="/about" className="underline">More about me</Link>
         </p>

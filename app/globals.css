@@ -175,9 +175,9 @@ button { font: inherit; }
 
 /* ---------- hero ---------- */
 
-.identity { display: flex; align-items: center; gap: 16px; }
-.avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: light-dark(#e4e4e2, #222226); flex-shrink: 0; }
-.identity-name { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.identity { display: flex; align-items: center; gap: 20px; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: light-dark(#e4e4e2, #222226); flex-shrink: 0; box-shadow: 0 2px 8px rgba(17, 17, 19, 0.08), 0 8px 24px rgba(17, 17, 19, 0.06); }
+.identity-name { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
 .identity-role { font-size: 15px; color: var(--muted); }
 
 .niche {
