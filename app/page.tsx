@@ -12,23 +12,135 @@ export default function Page() {
     <MotionConfig reducedMotion="user">
       <Nav />
       <main>
-        <section id="home" className="relative min-h-screen pt-28">
-          <div aria-hidden className="flex justify-center gap-3 [perspective:900px]">
-            {wall.map((p, i) => <div key={i} className="w-64 shrink-0 opacity-60" style={{ transform: `rotateY(${(2 - i) * 12}deg)` }}><Shot src={p.image} label={p.name} className="h-44 w-full md:h-56" /></div>)}
+        <section id="home" className="relative min-h-screen overflow-hidden pt-20">
+          {/* Background 3D Project Cards */}
+          <div aria-hidden className="absolute inset-0 flex items-center justify-center gap-6 opacity-50 [perspective:1200px]">
+            {wall.map((p, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, rotateY: (2 - i) * 15 }}
+                animate={{ opacity: 0.5, rotateY: (2 - i) * 15 }}
+                transition={{ delay: i * 0.1, duration: 0.8 }}
+                className="w-72 shrink-0"
+                style={{ transform: `rotateY(${(2 - i) * 15}deg) translateZ(${Math.abs(2 - i) * -50}px)` }}
+              >
+                <Shot src={p.image} label={p.name} className="h-48 w-full" />
+              </motion.div>
+            ))}
           </div>
-          <div className="relative z-10 mx-auto -mt-28 h-72 w-60 overflow-hidden rounded-t-full border border-line bg-panel md:-mt-40 md:h-96 md:w-80">
-            {site.photo ? <img src={site.photo} alt={site.name} className="h-full w-full object-cover object-top" /> : <p className="grid h-full place-items-center text-sm text-muted">Your photo here</p>}
-          </div>
-          <div className="wrap relative z-20 grid gap-8 py-10 md:grid-cols-[1.4fr_1fr] md:items-end">
-            <div>
-              <p className="text-sm text-muted">Hello, I’m {site.name}</p>
-              <h1 className="mt-3 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
-                {["Building Digital","Experiences","Through Code."].map((l, i) => <span key={l} className="block overflow-hidden pb-2"><motion.span className="block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: i * 0.12, duration: 0.7 }}>{l}</motion.span></span>)}
+
+          {/* Main Content */}
+          <div className="wrap relative z-10 grid gap-12 py-20 md:grid-cols-[1fr_1.2fr] md:items-center md:py-32">
+            {/* Left Side - Text Content */}
+            <div className="space-y-6">
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="text-sm uppercase tracking-wider text-muted"
+              >
+                Hi, I'm John Rex T. Partoza
+              </motion.p>
+              <h1 className="font-display text-6xl leading-[0.95] tracking-tight md:text-7xl lg:text-8xl">
+                {["Full Stack", "Developer"].map((l, i) => (
+                  <span key={l} className="block overflow-hidden pb-2">
+                    <motion.span
+                      className="block"
+                      initial={{ y: "110%" }}
+                      animate={{ y: 0 }}
+                      transition={{ delay: 0.2 + i * 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      {l}
+                    </motion.span>
+                  </span>
+                ))}
               </h1>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.6, duration: 0.8 }}
+                className="flex flex-wrap gap-3 pt-4"
+              >
+                <a className="btn solid" href="#projects">
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                  Start a project
+                </a>
+                <a className="btn" href={site.resume} download>
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Download Resume
+                </a>
+              </motion.div>
             </div>
-            <div className="space-y-5">
-              <p className="text-muted">An aspiring Full-Stack Developer and BSIT student who enjoys building functional, user-friendly and practical web applications.</p>
-              <div className="flex flex-wrap gap-3"><a className="btn solid" href="#projects">View my projects</a><a className="btn" href="#contact">Get in touch</a></div>
+
+            {/* Right Side - Photo with Info Cards */}
+            <div className="relative flex items-center justify-center">
+              {/* Floating Photo */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.3, duration: 0.8 }}
+                className="relative z-20"
+              >
+                <div className="relative h-[420px] w-[320px] md:h-[500px] md:w-[380px]">
+                  {site.photo ? (
+                    <img
+                      src={site.photo}
+                      alt={site.name}
+                      className="h-full w-full object-cover"
+                      style={{
+                        clipPath: "polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)",
+                        filter: "drop-shadow(0 25px 50px rgba(0, 0, 0, 0.5))"
+                      }}
+                    />
+                  ) : (
+                    <div className="grid h-full place-items-center bg-panel text-sm text-muted">
+                      Your photo here
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+
+              {/* Status Card - Top Right */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.8, duration: 0.6 }}
+                className="absolute right-0 top-20 z-30 rounded-lg border border-line bg-panel/90 px-4 py-3 backdrop-blur-sm md:right-10"
+              >
+                <p className="text-xs text-muted">Status</p>
+                <p className="flex items-center gap-2 text-sm font-medium">
+                  <span className="inline-block h-2 w-2 rounded-full bg-green-500"></span>
+                  Open for work
+                </p>
+              </motion.div>
+
+              {/* Location Card - Bottom Right */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1, duration: 0.6 }}
+                className="absolute bottom-32 right-0 z-30 rounded-lg border border-line bg-panel/90 px-4 py-3 backdrop-blur-sm md:right-10"
+              >
+                <p className="text-xs text-muted">Based in</p>
+                <p className="text-sm font-medium">{site.location || "Davao City, Philippines"}</p>
+              </motion.div>
+
+              {/* Bio Card - Bottom Left */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.2, duration: 0.6 }}
+                className="absolute bottom-10 left-0 z-30 max-w-xs rounded-lg border border-line bg-panel/90 px-5 py-4 backdrop-blur-sm md:left-auto md:right-0"
+              >
+                <p className="text-sm leading-relaxed text-muted">
+                  "Full-stack developer in Davao City, Philippines — building thoughtful and impactful web, mobile, and desktop applications."
+                </p>
+                <p className="mt-2 font-display text-lg italic">John Rex</p>
+              </motion.div>
             </div>
           </div>
         </section>
@@ -37,8 +149,8 @@ export default function Page() {
           <h2 className="h2">About me</h2>
           <div className="grid gap-10 md:grid-cols-[2fr_1fr]">
             <div className="max-w-2xl space-y-5 font-display text-2xl leading-relaxed">
-              <p>I’m an Information Technology student and aspiring Full-Stack Developer from the Philippines with a passion for building web applications and practical digital solutions. I enjoy transforming ideas into functional systems, exploring new technologies, and continuously improving my development skills.</p>
-              <p className="text-muted">Through academic projects and independent development, I’ve gained experience in frontend development, backend programming, database management, and system design. I also care about UI/UX design.</p>
+              <p>I'm an Information Technology student and aspiring Full-Stack Developer from the Philippines with a passion for building web applications and practical digital solutions. I enjoy transforming ideas into functional systems, exploring new technologies, and continuously improving my development skills.</p>
+              <p className="text-muted">Through academic projects and independent development, I've gained experience in frontend development, backend programming, database management, and system design. I also care about UI/UX design.</p>
             </div>
             <ul className="divide-y divide-line border-y border-line">{["BSIT background","Web application development","Database management","Problem solving","Continuous learning"].map(x => <li key={x} className="py-3">{x}</li>)}</ul>
           </div>
@@ -76,8 +188,8 @@ export default function Page() {
         </Reveal></section>
 
         <section id="contact" className="wrap grid gap-12 py-24 md:grid-cols-2">
-          <div><h2 className="h2">Let’s work together.</h2>
-            <p className="max-w-md text-muted">Recruiter, employer or client, I’d be glad to hear about your role or project.</p>
+          <div><h2 className="h2">Let's work together.</h2>
+            <p className="max-w-md text-muted">Recruiter, employer or client, I'd be glad to hear about your role or project.</p>
           </div>
           <Contact />
         </section>
