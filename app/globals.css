@@ -75,7 +75,7 @@ button { font: inherit; }
 
 .sidebar-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 0 10px; }
 
-.sidebar-close, .mobile-bar, .scrim { display: none; }
+.sidebar-resume, .mobile-bar, .scrim { display: none; }
 
 .icon-btn { 
   width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; 
@@ -1067,7 +1067,7 @@ a.row:hover .thumb {
   }
   .sidebar-panel { padding-top: 8px; }
   .sidebar.is-open { transform: none; }
-  .sidebar-close { display: inline-flex; }
+  .sidebar-resume { display: inline-flex; }
   .main { padding: 48px 24px 72px; }
   .column { gap: 48px; }
   .metrics { gap: 16px; }
@@ -1084,4 +1084,198 @@ a.row:hover .thumb {
     border-radius: 16px;
   }
   .github-contributions-chart { min-width: 600px; }
+}
+
+/* Resume Modal Styles */
+.resume-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.resume-modal-content {
+  background: var(--surface);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--line);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.resume-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume-modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.resume-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.resume-modal-close:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.resume-modal-body {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.resume-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px;
+  background: var(--tile);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.resume-preview-icon {
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+
+.resume-preview-name {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.resume-preview-role {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.resume-description {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resume-description p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-body);
+  margin: 0;
+}
+
+.resume-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resume-btn {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: -0.01em;
+}
+
+.resume-btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.resume-btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.resume-btn-secondary {
+  background: var(--tile);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.resume-btn-secondary:hover {
+  background: var(--hover);
+  border-color: var(--line-strong);
+}
+
+.sidebar-resume {
+  transition: all 0.2s;
+}
+
+.sidebar-resume:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+@media (max-width: 768px) {
+  .resume-modal-content {
+    max-width: 100%;
+    margin: 20px;
+  }
+  
+  .resume-actions {
+    flex-direction: column;
+  }
+  
+  .resume-btn {
+    width: 100%;
+  }
 }

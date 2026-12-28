@@ -26,9 +26,6 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <a href="/links" className="chip chip-dark">Get in touch</a>
-          </div>
         </section>
       </div>
 
