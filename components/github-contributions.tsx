@@ -91,23 +91,6 @@ export function GitHubContributions({ username }: { username: string }) {
 
   return (
     <div className="github-contributions-wrapper">
-      <div className="github-contributions-stats">
-        {loading ? (
-          <div className="github-stat-skeleton">
-            <div className="skeleton-box" />
-          </div>
-        ) : (
-          <div className="github-stat">
-            <span className="github-stat-value">
-              {contributionData?.totalContributions.toLocaleString() || '0'}
-            </span>
-            <span className="github-stat-label">
-              contributions in the last year
-            </span>
-          </div>
-        )}
-      </div>
-      
       <div className="github-contributions-container">
         <img
           src={`https://ghchart.rshah.org/${gitHubTheme}/${username}?ts=${cacheTimestamp}`}
@@ -126,7 +109,14 @@ export function GitHubContributions({ username }: { username: string }) {
       
       <div className="github-contributions-footer">
         <span className="github-contributions-text">
-          Contributions on{' '}
+          {loading ? (
+            <span className="github-stat-loading">Loading...</span>
+          ) : (
+            <span className="github-stat-inline">
+              {contributionData?.totalContributions.toLocaleString() || '0'}
+            </span>
+          )}{' '}
+          contributions on{' '}
           <a 
             href={`https://github.com/${username}`} 
             target="_blank" 

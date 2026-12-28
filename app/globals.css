@@ -589,75 +589,6 @@ a.row:hover .thumb {
   width: 100%;
 }
 
-.github-contributions-stats {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 32px;
-  background: linear-gradient(
-    light-dark(#fafafa, #18181b), 
-    light-dark(#f5f5f5, #141417)
-  );
-  border-radius: 16px;
-  box-shadow: 
-    inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06)),
-    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.03)),
-    0 2px 4px rgba(17, 17, 19, 0.04),
-    0 8px 24px rgba(17, 17, 19, 0.08);
-}
-
-.github-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.github-stat-value {
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--green-ink);
-  line-height: 1;
-}
-
-.github-stat-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
-  letter-spacing: -0.01em;
-  text-align: center;
-}
-
-.github-stat-skeleton {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.skeleton-box {
-  width: 120px;
-  height: 36px;
-  background: linear-gradient(
-    90deg,
-    light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.04)) 0%,
-    light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08)) 50%,
-    light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.04)) 100%
-  );
-  border-radius: 8px;
-  animation: skeleton-pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes skeleton-pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
 .github-contributions-container {
   position: relative;
   width: 100%;
@@ -741,6 +672,19 @@ a.row:hover .thumb {
 .github-link:hover {
   color: var(--green-ink);
   border-color: var(--green-ink);
+}
+
+.github-stat-inline {
+  font-weight: 700;
+  color: var(--green-ink);
+  font-size: 15px;
+}
+
+.github-stat-loading {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
 }
 
 .github-contributions-fallback {
