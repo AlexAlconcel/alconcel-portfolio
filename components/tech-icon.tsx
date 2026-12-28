@@ -1,8 +1,10 @@
 "use client";
 
+import React from "react";
+
 export function TechIcon({ icon, color, size = 20 }: { icon: string; color: string; size?: number }) {
   // Custom SVG icons for technologies that don't work well with Simple Icons
-  const customSvgIcons: Record<string, JSX.Element> = {
+  const customSvgIcons: Record<string, React.ReactElement> = {
     // VS Code icon
     vscode: (
       <svg width={size} height={size} viewBox="0 0 256 256" fill="none">

@@ -143,6 +143,7 @@ export type Project = {
   title: string;
   summary: string;
   tag?: string;
+  href?: string;
   images?: string[];
   details?: string[];
   features?: string[];
