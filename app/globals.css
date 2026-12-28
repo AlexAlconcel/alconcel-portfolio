@@ -674,6 +674,21 @@ a.row:hover .thumb {
   border-color: var(--green-ink);
 }
 
+.github-contributions-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 32px;
+}
+
+.github-fallback-text {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+  text-align: center;
+}
+
 /* Add a subtle glow effect on hover for the whole section */
 .github-contributions-wrapper:hover .github-contributions-container {
   background: linear-gradient(

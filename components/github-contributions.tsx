@@ -35,15 +35,25 @@ export function GitHubContributions({ username }: { username: string }) {
 
   // Use green theme for both light and dark modes
   const gitHubTheme = isDarkMode ? 'green' : 'default';
+  
+  // Add timestamp to force fresh load - updates every 6 hours
+  const cacheTimestamp = Math.floor(Date.now() / (1000 * 60 * 60 * 6));
 
   return (
     <div className="github-contributions-wrapper">
       <div className="github-contributions-container">
         <img
-          src={`https://ghchart.rshah.org/${gitHubTheme}/${username}`}
+          src={`https://ghchart.rshah.org/${gitHubTheme}/${username}?ts=${cacheTimestamp}`}
           alt={`${username}'s GitHub contributions`}
           className="github-contributions-chart"
-          loading="lazy"
+          loading="eager"
+          onError={(e) => {
+            // Fallback to removing cache param if it fails
+            const img = e.target as HTMLImageElement;
+            if (img.src.includes('?ts=')) {
+              img.src = `https://ghchart.rshah.org/${gitHubTheme}/${username}`;
+            }
+          }}
         />
       </div>
       <div className="github-contributions-footer">
