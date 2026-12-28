@@ -48,7 +48,15 @@ export function GitHubContributions({ username }: { username: string }) {
       </div>
       <div className="github-contributions-footer">
         <span className="github-contributions-text">
-          Contributions on <a href={`https://github.com/${username}`} target="_blank" rel="noreferrer" className="github-link">GitHub</a>
+          Contributions on{' '}
+          <a 
+            href={`https://github.com/${username}`} 
+            target="_blank" 
+            rel="noreferrer" 
+            className="github-link"
+          >
+            GitHub
+          </a>
         </span>
       </div>
     </div>
