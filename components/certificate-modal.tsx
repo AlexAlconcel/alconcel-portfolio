@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { NavIcons } from "./icons";
 import type { Certificate } from "@/lib/data";
 
 export function CertificateModal({ 
@@ -36,27 +35,26 @@ export function CertificateModal({
           </svg>
         </button>
 
-        {/* Certificate Preview */}
+        {/* Certificate Preview - Full PDF viewer */}
         <div className="certificate-modal-preview">
           <iframe
-            src={certificate.file}
+            src={`${certificate.file}#toolbar=0&navpanes=0&scrollbar=0`}
             className="certificate-modal-iframe"
             title={certificate.title}
           />
         </div>
 
-        {/* Certificate Details */}
-        <div className="certificate-modal-content">
-          <h2 className="certificate-modal-title">{certificate.title}</h2>
-          <p className="certificate-modal-issuer">{certificate.by}</p>
-          <p className="certificate-modal-description">{certificate.description}</p>
-          
-          <div className="certificate-modal-meta">
-            <span className="certificate-modal-note">{certificate.note}</span>
-            <span className="certificate-modal-date">{certificate.date}</span>
+        {/* Footer with minimal info and action button */}
+        <div className="certificate-modal-footer">
+          <div className="certificate-modal-info">
+            <h2 className="certificate-modal-title">{certificate.title}</h2>
+            <div className="certificate-modal-meta">
+              <span>{certificate.by}</span>
+              <span>•</span>
+              <span>{certificate.date}</span>
+            </div>
           </div>
 
-          {/* Action Button */}
           <a 
             href={certificate.file} 
             target="_blank" 
@@ -64,7 +62,7 @@ export function CertificateModal({
             className="certificate-modal-btn"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M14 9v5H2V9M11 4L8 1 5 4M8 1v9" />
+              <path d="M2 11v3h12v-3M8 2v9M5 8l3 3 3-3" />
             </svg>
             View PDF
           </a>
