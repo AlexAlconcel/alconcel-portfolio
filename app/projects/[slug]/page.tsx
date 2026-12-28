@@ -22,34 +22,37 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <Page>
-      <PageHeader
-        back={{ href: "/projects", label: "All projects" }}
-        title={project.title}
-        intro={project.summary}
-      />
+      <div className="stack-v gap-40">
+        {/* Compact Header Section */}
+        <div className="stack-v gap-24">
+          <PageHeader
+            back={{ href: "/projects", label: "All projects" }}
+            title={project.title}
+            intro={project.summary}
+          />
 
-      <div className="stack-v gap-72">
-        {/* Overview Section - Moved to top */}
-        {project.details?.length ? (
-          <section className="stack-v gap-24">
-            <h2 className="label">Overview</h2>
+          {/* Overview - Compact with header */}
+          {project.details?.length ? (
             <div className="stack-v gap-16">
-              {project.details.map((p, i) => (
-                <p key={i} className="lead">{p}</p>
-              ))}
+              <h2 className="label">Overview</h2>
+              <div className="stack-v gap-16">
+                {project.details.map((p, i) => (
+                  <p key={i} className="lead">{p}</p>
+                ))}
+              </div>
             </div>
-          </section>
-        ) : null}
+          ) : null}
 
-        {/* Project Link and Tag */}
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", padding: "20px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
-          {project.tag && <span className="chip chip-light">{project.tag}</span>}
-          {project.href && (
-            <a href={project.href} target="_blank" rel="noreferrer" className="chip chip-dark" style={{ textDecoration: "none" }}>
-              <NavIcons.arrowUpRight />
-              Visit Live Site
-            </a>
-          )}
+          {/* Project Link and Tag */}
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", padding: "20px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+            {project.tag && <span className="chip chip-light">{project.tag}</span>}
+            {project.href && (
+              <a href={project.href} target="_blank" rel="noreferrer" className="chip chip-dark" style={{ textDecoration: "none" }}>
+                <NavIcons.arrowUpRight />
+                Visit Live Site
+              </a>
+            )}
+          </div>
         </div>
 
         {/* Project Screenshots Carousel */}
