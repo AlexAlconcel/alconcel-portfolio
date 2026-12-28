@@ -6,6 +6,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: `${NAME} · ${ROLE}`, template: `%s · ${NAME}` },
   description: INTRO,
+  icons: {
+    icon: '/web-logo.png',
+    shortcut: '/web-logo.png',
+    apple: '/web-logo.png',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
