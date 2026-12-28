@@ -221,7 +221,7 @@ export const PROJECTS: Project[] = [
     slug: "cvsu-unifit",
     kind: "personal",
     title: "CvSU Unifit",
-    summary: "University Fitness and Wellness Management System",
+    summary: "Uniform Ordering and Inventory Management System",
     tag: "Web app",
     images: [
       "/projects/unifit-1.png",
@@ -231,14 +231,14 @@ export const PROJECTS: Project[] = [
       "/projects/unifit-5.png"
     ],
     details: [
-      "A comprehensive fitness and wellness management system designed for Cavite State University, helping students and staff track their fitness journey and wellness activities.",
+      "An ordering and inventory management system for the uniforms of Cavite State University – Silang Campus, streamlining the uniform procurement process for students and staff.",
     ],
     features: [
-      "User fitness tracking",
-      "Workout scheduling",
-      "Wellness activity monitoring",
-      "Progress reports",
-      "User management",
+      "Uniform ordering system",
+      "Inventory management",
+      "Order tracking",
+      "Stock level monitoring",
+      "User account management",
     ],
     techStack: [
       { category: "Frontend", items: ["HTML", "CSS", "JavaScript"] },
@@ -249,7 +249,7 @@ export const PROJECTS: Project[] = [
     slug: "pst-express",
     kind: "personal",
     title: "PST Express",
-    summary: "Express Delivery and Logistics Management Platform",
+    summary: "POS and Inventory Management System for Pastil sa Tabi Eatery",
     tag: "Web app",
     images: [
       "/projects/pst-1.png",
@@ -259,14 +259,14 @@ export const PROJECTS: Project[] = [
       "/projects/pst-5.png"
     ],
     details: [
-      "A logistics management platform for express delivery services, streamlining package tracking, delivery scheduling, and customer management.",
+      "A Point-of-Sale and inventory management system designed for Pastil sa Tabi eatery, managing sales transactions, menu items, and stock levels efficiently.",
     ],
     features: [
-      "Package tracking",
-      "Delivery scheduling",
-      "Customer management",
-      "Route optimization",
-      "Real-time updates",
+      "Point-of-sale operations",
+      "Inventory management",
+      "Sales tracking and reporting",
+      "Menu item management",
+      "Transaction history",
     ],
     techStack: [
       { category: "Frontend", items: ["HTML", "CSS", "JavaScript", "Bootstrap"] },
@@ -299,6 +299,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: [
       { category: "Frontend", items: ["HTML", "CSS", "JavaScript", "Bootstrap"] },
+      { category: "Backend", items: ["PHP", "MySQL"] },
     ],
   },
 ];
