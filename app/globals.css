@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@theme {
+  --color-bg:#0c0c0d; --color-ink:#f2f1ee; --color-muted:#a3a29e; --color-line:#29292b; --color-panel:#161618;
+  --font-display:"Newsreader Variable",Georgia,serif; --font-sans:"Geist Variable",system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-sans);overflow-x:hidden}
+section[id]{scroll-margin-top:5rem}
+:focus-visible{outline:2px solid var(--color-ink);outline-offset:3px}
+@layer components{
+  .wrap{@apply mx-auto w-full max-w-6xl px-6}
+  .h2{@apply font-display text-4xl md:text-6xl tracking-tight mb-10}
+  .btn{@apply inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:border-ink}
+  .solid{@apply bg-ink text-bg}
+  .field{@apply w-full border-b border-line bg-transparent py-3 outline-offset-2 focus:border-ink}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
