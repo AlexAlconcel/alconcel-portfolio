@@ -1539,11 +1539,12 @@ a.row:hover .thumb {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Tooltip for sidebar-resume button (top position) */
+/* Tooltip for sidebar-resume button (bottom position) */
 .sidebar-resume[data-tooltip]::before {
   bottom: auto;
   top: calc(100% + 8px);
   transform: translateX(-50%) translateY(-4px);
+  left: 50%;
 }
 
 .sidebar-resume[data-tooltip]::after {
@@ -1552,6 +1553,7 @@ a.row:hover .thumb {
   transform: translateX(-50%) translateY(-2px);
   border-top-color: transparent;
   border-bottom-color: var(--ink);
+  left: 50%;
 }
 
 .sidebar-resume[data-tooltip]:hover::before,
@@ -1564,6 +1566,7 @@ a.row:hover .thumb {
   bottom: auto;
   top: calc(100% + 8px);
   transform: translateX(-50%) translateY(-4px);
+  left: 50%;
 }
 
 .sidebar-name[data-tooltip]::after {
@@ -1572,6 +1575,7 @@ a.row:hover .thumb {
   transform: translateX(-50%) translateY(-2px);
   border-top-color: transparent;
   border-bottom-color: var(--ink);
+  left: 50%;
 }
 
 .sidebar-name[data-tooltip]:hover::before,
