@@ -45,8 +45,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" className="stack-v gap-56">
-        <div className="stack-v gap-16">
+      <section id="work" className="stack-v gap-72">
+        <div className="stack-v gap-24">
           <div className="section-head">
             <h2 className="label">Projects</h2>
             <span className="count">{pad(PROJECTS.length)}</span>
@@ -70,7 +70,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="stack-v gap-16">
+      <section className="stack-v gap-24">
         <div className="section-head">
           <h2 className="label">Stack</h2>
           <Link href="/stack" className="count">View all</Link>
