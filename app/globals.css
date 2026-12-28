@@ -598,6 +598,22 @@ a.row:hover .row-title { text-decoration: underline; text-underline-offset: 3px;
   border-color: var(--ink);
 }
 
+/* ---------- project details grid ---------- */
+
+.project-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .project-details-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .shell { flex-direction: column; }

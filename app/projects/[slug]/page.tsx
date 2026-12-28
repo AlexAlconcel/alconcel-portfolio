@@ -63,26 +63,31 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        {project.features?.length ? (
-          <section className="stack-v gap-24">
-            <h2 className="label">Features</h2>
-            <ul className="bullets">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>
-          </section>
-        ) : null}
+        {/* Features and Built With - Side by Side */}
+        {(project.features?.length || project.techStack?.length) && (
+          <div className="project-details-grid">
+            {project.features?.length ? (
+              <section className="stack-v gap-24">
+                <h2 className="label">Features</h2>
+                <ul className="bullets">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>
+              </section>
+            ) : null}
 
-        {project.techStack?.length ? (
-          <section className="stack-v gap-24">
-            <h2 className="label">Built with</h2>
-            <div className="stack-v">
-              {project.techStack.map((g) => (
-                <div key={g.category} className="kv">
-                  <span>{g.category}</span>
-                  <span>{g.items.join(", ")}</span>
+            {project.techStack?.length ? (
+              <section className="stack-v gap-24">
+                <h2 className="label">Built with</h2>
+                <div className="stack-v">
+                  {project.techStack.map((g) => (
+                    <div key={g.category} className="kv">
+                      <span>{g.category}</span>
+                      <span>{g.items.join(", ")}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
+              </section>
+            ) : null}
+          </div>
+        )}
       </div>
     </Page>
   );
