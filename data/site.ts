@@ -7,7 +7,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/alexander-alconcel-a1016a3b4/",
   instagram: "https://www.instagram.com/_pslxndr/",
   resume: "/resume.pdf",
-  photo: "/photo.jpg",
+  photo: "/photo.png",
   years: "2023 – 2027",
   location: "General Trias, Cavite",
 };

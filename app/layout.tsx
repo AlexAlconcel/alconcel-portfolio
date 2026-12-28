@@ -1,10 +1,25 @@
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/geist";
+import type { Metadata } from "next";
+import { Sidebar, ThemeScript } from "@/components/sidebar";
+import { INTRO, NAME, ROLE } from "@/lib/data";
 import "./globals.css";
-export const metadata = {
-  title: "Alexander Alconcel | Aspiring Full-Stack Developer",
-  description: "Portfolio of Alexander Alconcel, BSIT student and aspiring Full-Stack Developer from the Philippines.",
+
+export const metadata: Metadata = {
+  title: { default: `${NAME} · ${ROLE}`, template: `%s · ${NAME}` },
+  description: INTRO,
 };
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" data-scroll-behavior="smooth"><body>{children}</body></html>;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <div className="shell">
+          <Sidebar />
+          <main className="main">{children}</main>
+        </div>
+      </body>
+    </html>
+  );
 }
