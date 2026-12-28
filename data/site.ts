@@ -9,6 +9,7 @@ export const site = {
   resume: "/resume.pdf",
   photo: "/photo.jpg",
   years: "2023 – 2027",
+  location: "General Trias, Cavite",
 };
 
 export const projects = [

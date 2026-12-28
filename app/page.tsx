@@ -2,7 +2,8 @@
 import { MotionConfig, motion } from "motion/react";
 import Nav from "@/components/Nav";
 import Contact from "@/components/Contact";
-import { Reveal, Shot, Socials, Resume } from "@/components/ui";
+import Footer from "@/components/Footer";
+import { Reveal, Shot } from "@/components/ui";
 import { site, projects, skills, certificates } from "@/data/site";
 
 export default function Page() {
@@ -17,10 +18,6 @@ export default function Page() {
           </div>
           <div className="relative z-10 mx-auto -mt-28 h-72 w-60 overflow-hidden rounded-t-full border border-line bg-panel md:-mt-40 md:h-96 md:w-80">
             {site.photo ? <img src={site.photo} alt={site.name} className="h-full w-full object-cover object-top" /> : <p className="grid h-full place-items-center text-sm text-muted">Your photo here</p>}
-          </div>
-          <div className="wrap relative z-20 mt-8 flex flex-col items-center gap-4">
-            <Socials />
-            <Resume />
           </div>
           <div className="wrap relative z-20 grid gap-8 py-10 md:grid-cols-[1.4fr_1fr] md:items-end">
             <div>
@@ -80,18 +77,12 @@ export default function Page() {
 
         <section id="contact" className="wrap grid gap-12 py-24 md:grid-cols-2">
           <div><h2 className="h2">Let’s work together.</h2>
-            <p className="mb-6 max-w-md text-muted">Recruiter, employer or client, I’d be glad to hear about your role or project.</p>
-            <p className="mb-4">{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span className="text-muted">Email address (add yours)</span>}</p>
-            <Socials /></div>
+            <p className="max-w-md text-muted">Recruiter, employer or client, I’d be glad to hear about your role or project.</p>
+          </div>
           <Contact />
         </section>
       </main>
-      <footer className="border-t border-line py-10"><div className="wrap space-y-5 text-sm">
-        <p className="font-display text-3xl">Built with care, and still learning.</p>
-        <div className="flex flex-wrap gap-5">{["home","about","projects","skills","contact"].map(x => <a key={x} href={`#${x}`} className="capitalize text-muted hover:text-ink">{x}</a>)}</div>
-        <Socials /><Resume />
-        <p className="text-muted">© {new Date().getFullYear()} {site.name}</p>
-      </div></footer>
+      <Footer />
     </MotionConfig>
   );
 }
