@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Page } from "@/components/page";
 import { TechIcon } from "@/components/tech-icon";
+import { GitHubContributions } from "@/components/github-contributions";
 import {
-  HEADLINE, INTRO, LOCATION, METRICS, NAME, NICHE, PROJECTS, ROLE, STACK,
+  HEADLINE, INTRO, LOCATION, METRICS, NAME, NICHE, PROJECTS, ROLE, STACK, GITHUB_USERNAME,
 } from "@/lib/data";
 
 export default function Home() {
@@ -68,6 +69,14 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="stack-v gap-24">
+        <div className="section-head">
+          <h2 className="label">GitHub Activity</h2>
+          <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noreferrer" className="count">View profile</a>
+        </div>
+        <GitHubContributions username={GITHUB_USERNAME} />
       </section>
 
       <section className="stack-v gap-24">
