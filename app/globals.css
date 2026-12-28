@@ -825,6 +825,7 @@ a.row:hover .thumb {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .certificate-thumbnail-iframe {
@@ -833,7 +834,8 @@ a.row:hover .thumb {
   border: none;
   pointer-events: none;
   display: block;
-  object-fit: contain;
+  transform: scale(0.8);
+  transform-origin: center center;
 }
 
 .certificate-overlay {
@@ -958,11 +960,12 @@ a.row:hover .thumb {
   height: calc(100vh - 180px);
   min-height: 400px;
   max-height: calc(90vh - 100px);
-  background: var(--tile);
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .certificate-modal-iframe {
@@ -970,6 +973,7 @@ a.row:hover .thumb {
   height: 100%;
   border: none;
   display: block;
+  background: #fff;
 }
 
 .certificate-modal-footer {
@@ -1073,13 +1077,14 @@ a.row:hover .thumb {
     right: 12px;
     width: 36px;
     height: 36px;
-    background: rgba(var(--surface-rgb, 255, 255, 255), 0.95);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(8px);
   }
 
   .certificate-modal-preview {
-    height: calc(100vh - 160px);
-    min-height: 300px;
+    height: calc(100vh - 140px);
+    min-height: 400px;
+    max-height: none;
   }
 
   .certificate-modal-footer {
@@ -1112,15 +1117,23 @@ a.row:hover .thumb {
     gap: 16px;
   }
 
+  .certificate-card {
+    max-width: 100%;
+  }
+
   .certificate-thumbnail {
-    height: 200px;
+    height: 220px;
+  }
+
+  .certificate-thumbnail-iframe {
+    transform: scale(0.75);
   }
 }
 
 @media (max-width: 480px) {
   .certificate-modal-preview {
-    height: calc(100vh - 140px);
-    min-height: 250px;
+    height: calc(100vh - 120px);
+    min-height: 350px;
   }
 
   .certificate-modal-footer {
@@ -1134,6 +1147,30 @@ a.row:hover .thumb {
   .certificate-modal-meta {
     font-size: 12px;
     gap: 6px;
+  }
+
+  .certificate-thumbnail {
+    height: 200px;
+  }
+
+  .certificate-thumbnail-iframe {
+    transform: scale(0.7);
+  }
+
+  .certificate-info {
+    padding: 16px;
+  }
+
+  .certificate-title {
+    font-size: 15px;
+  }
+
+  .certificate-issuer {
+    font-size: 13px;
+  }
+
+  .certificate-date {
+    font-size: 12px;
   }
 }
 
