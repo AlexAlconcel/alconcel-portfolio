@@ -30,7 +30,7 @@ export default function AboutPage() {
       </section>
 
       <section className="stack-v gap-16">
-        <h2 className="label">Experience</h2>
+        <h2 className="label">Education</h2>
         <div className="stack-v">
           {WORK.map((w) => (
             <div key={w.role} className="stack-v gap-12" style={{ padding: "20px 0", borderTop: "1px solid var(--line)" }}>

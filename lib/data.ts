@@ -44,7 +44,7 @@ export type WorkEntry = {
 
 export const WORK: WorkEntry[] = [
   {
-    role: "Information Technology Student",
+    role: "Bachelor of Science in Information Technology (BSIT)",
     company: "Cavite State University – Silang Campus",
     period: "2023 to 2027",
     bullets: [
@@ -52,6 +52,16 @@ export const WORK: WorkEntry[] = [
       "Building academic projects with real-world applications",
     ],
     tags: ["Next.js", "Laravel", "PHP", "MySQL", "Tailwind CSS"],
+  },
+  {
+    role: "Senior High School - Information and Communications Technology (ICT)",
+    company: "Philippine Christian University – Dasmariñas",
+    period: "2021 to 2023",
+    bullets: [
+      "Specialized in Information and Communications Technology strand",
+      "Foundation in computer systems, programming, and digital technologies",
+    ],
+    tags: ["Computer Systems", "Programming Fundamentals", "Web Development"],
   },
 ];
 
