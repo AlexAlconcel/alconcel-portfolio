@@ -13,7 +13,9 @@ export default function Home() {
     <Page>
       <section className="stack-v gap-24">
         <div className="hero-section">
-          <img src="/photo.png" alt={NAME} className="avatar-large" />
+          <Link href="/about" data-tooltip="About me">
+            <img src="/photo.png" alt={NAME} className="avatar-large clickable-avatar" />
+          </Link>
           <div className="hero-content">
             <div className="stack-v" style={{ gap: 2, marginBottom: 16 }}>
               <span className="identity-name">{NAME}</span>

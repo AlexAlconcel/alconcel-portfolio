@@ -1518,6 +1518,41 @@ a.row:hover .thumb {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Tooltip for sidebar-name (bottom position) */
+.sidebar-name[data-tooltip]::before {
+  bottom: auto;
+  top: calc(100% + 8px);
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.sidebar-name[data-tooltip]::after {
+  bottom: auto;
+  top: calc(100% + 2px);
+  transform: translateX(-50%) translateY(-2px);
+  border-top-color: transparent;
+  border-bottom-color: var(--ink);
+}
+
+.sidebar-name[data-tooltip]:hover::before,
+.sidebar-name[data-tooltip]:hover::after {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Clickable avatar styles */
+.clickable-avatar {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.clickable-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(17, 17, 19, 0.15);
+}
+
+.clickable-avatar:active {
+  transform: scale(1.02);
+}
+
 /* Responsive tooltip adjustments */
 @media (max-width: 768px) {
   [data-tooltip]::before {
