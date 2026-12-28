@@ -33,8 +33,8 @@ export function GitHubContributions({ username }: { username: string }) {
     };
   }, []);
 
-  const theme = isDarkMode ? 'dark' : 'light';
-  const gitHubTheme = isDarkMode ? 'github_dark' : 'default';
+  // Use green theme for both light and dark modes
+  const gitHubTheme = isDarkMode ? 'green' : 'default';
 
   return (
     <div className="github-contributions-wrapper">
