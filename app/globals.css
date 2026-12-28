@@ -698,6 +698,56 @@ a.row:hover .thumb {
   }
 }
 
+/* ---------- education section ---------- */
+
+.education-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.education-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.education-content {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+.education-university {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.university-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--tile);
+  padding: 4px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .education-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .shell { flex-direction: column; }

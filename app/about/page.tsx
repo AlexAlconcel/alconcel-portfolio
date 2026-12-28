@@ -33,13 +33,19 @@ export default function AboutPage() {
         <h2 className="label">Education</h2>
         <div className="stack-v">
           {WORK.map((w) => (
-            <div key={w.role} className="stack-v gap-12" style={{ padding: "20px 0", borderTop: "1px solid var(--line)" }}>
-              <div className="section-head">
-                <span className="row-title">{w.role} <span style={{ color: "var(--muted)" }}>· {w.company}</span></span>
-                <span className="count">{w.period}</span>
+            <div key={w.role} className="education-item">
+              <div className="education-header">
+                <div className="education-content">
+                  <span className="row-title">{w.role}</span>
+                  <span className="count">{w.period}</span>
+                </div>
               </div>
-              {w.bullets.length > 0 && <ul className="bullets">{w.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
-              {w.tags.length > 0 && <span className="row-sub">{w.tags.join(" · ")}</span>}
+              <div className="education-university">
+                {w.logo && (
+                  <img src={w.logo} alt={w.company} className="university-logo" />
+                )}
+                <span className="row-sub">{w.company}</span>
+              </div>
             </div>
           ))}
         </div>
