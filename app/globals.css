@@ -730,14 +730,15 @@ a.row:hover .thumb {
 }
 
 .university-logo {
-  width: 40px;
-  height: 40px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--tile);
-  padding: 4px;
+  padding: 6px;
   border: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgba(17, 17, 19, 0.06);
 }
 
 @media (max-width: 900px) {
