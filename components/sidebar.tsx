@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavIcons } from "@/components/icons";
 import { ResumeModal } from "@/components/resume-modal";
-import { EMAIL, LOCATION, NAME, PROJECTS, STACK, TIMEZONE, WORK_LINKS } from "@/lib/data";
+import { EMAIL, GITHUB_URL, LOCATION, NAME, PROJECTS, SOCIAL_LINKS, STACK, TIMEZONE, WORK_LINKS } from "@/lib/data";
 
 type Item = { href: string; label: string; icon: keyof typeof NavIcons; count?: number };
 
@@ -104,7 +104,7 @@ export function Sidebar() {
               className="icon-btn sidebar-resume" 
               aria-label="View Resume" 
               onClick={() => setResumeModalOpen(true)}
-              title="View Resume"
+              data-tooltip="View Resume"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -145,21 +145,59 @@ export function Sidebar() {
           </nav>
 
           <div className="sidebar-foot">
-            <div className="sidebar-foot-text">
-              <span className="sidebar-foot-place">{LOCATION}</span>
-              <span>{TIMEZONE}</span>
-            </div>
-            <button type="button" className="foot-btn" onClick={toggleTheme} aria-label="Toggle dark mode">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75" /><path d="M8 2.25a5.75 5.75 0 010 11.5z" fill="currentColor" /></svg>
-            </button>
-            <a href={`mailto:${EMAIL}`} className="foot-btn" aria-label="Email">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>
+            <a 
+              href={GITHUB_URL} 
+              target="_blank" 
+              rel="noreferrer" 
+              className="foot-btn" 
+              aria-label="GitHub"
+              data-tooltip="GitHub"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
             </a>
-            {WORK_LINKS.filter((l) => l.label === "LinkedIn").map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="foot-btn" aria-label="LinkedIn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+            {SOCIAL_LINKS.map((link) => (
+              <a 
+                key={link.href} 
+                href={link.href} 
+                target="_blank" 
+                rel="noreferrer" 
+                className="foot-btn" 
+                aria-label={link.label}
+                data-tooltip={link.label}
+              >
+                {link.icon === "facebook" && (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                )}
+                {link.icon === "instagram" && (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                )}
               </a>
             ))}
+            <button 
+              type="button" 
+              className="foot-btn" 
+              onClick={toggleTheme} 
+              aria-label="Toggle dark mode"
+              data-tooltip="Toggle theme"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75" /><path d="M8 2.25a5.75 5.75 0 010 11.5z" fill="currentColor" /></svg>
+            </button>
+            <a 
+              href={`mailto:${EMAIL}`} 
+              className="foot-btn" 
+              aria-label="Email"
+              data-tooltip="Send email"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>
+            </a>
           </div>
         </div>
       </aside>
