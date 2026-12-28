@@ -227,27 +227,39 @@ export type Certificate = {
   title: string;
   by: string;
   note: string;
+  date: string;
+  description: string;
   file: string;
+  thumbnail: string;
 };
 
 export const CERTIFICATES: Certificate[] = [
   { 
     title: "Introduction to Cybersecurity", 
     by: "Cisco Networking Academy", 
-    note: "Course completion, 9 January 2026", 
-    file: "/certificates/cisco-cybersecurity.pdf" 
+    note: "Course completion",
+    date: "9 January 2026",
+    description: "Completed comprehensive cybersecurity fundamentals course covering network security, cryptography, and security best practices.",
+    file: "/certificates/cisco-cybersecurity.pdf",
+    thumbnail: "/certificates/cisco-cybersecurity.pdf"
   },
   { 
     title: "Prompt Engineering Fundamentals", 
     by: "Owlvantage Solutions, Smart LEARN", 
-    note: "Certificate of participation, 1 March 2026", 
-    file: "/certificates/prompt-engineering.pdf" 
+    note: "Certificate of participation",
+    date: "1 March 2026",
+    description: "Learned advanced techniques for crafting effective prompts and optimizing AI-powered workflows.",
+    file: "/certificates/prompt-engineering.pdf",
+    thumbnail: "/certificates/prompt-engineering.pdf"
   },
   { 
     title: "Low-Code Automation and Analytics", 
     by: "Owlvantage Solutions, Smart LEARN", 
-    note: "Certificate of participation, 1 March 2026", 
-    file: "/certificates/low-code-automation.pdf" 
+    note: "Certificate of participation",
+    date: "1 March 2026",
+    description: "Gained skills in building automated workflows and data analytics solutions using low-code platforms.",
+    file: "/certificates/low-code-automation.pdf",
+    thumbnail: "/certificates/low-code-automation.pdf"
   },
 ];
 

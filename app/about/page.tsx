@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Page, PageHeader } from "@/components/page";
+import { CertificateGrid } from "@/components/certificate-grid";
 import { ABOUT_INTRO, CERTIFICATES, LOCATION, NAME, ROLE, WORK } from "@/lib/data";
 
 export const metadata: Metadata = { title: "About" };
@@ -53,16 +54,7 @@ export default function AboutPage() {
 
       <section className="stack-v gap-16">
         <h2 className="label">Certificates</h2>
-        <div className="stack-v">
-          {CERTIFICATES.map((c) => (
-            <a key={c.file} href={c.file} target="_blank" rel="noreferrer" className="row">
-              <div className="row-body">
-                <span className="row-title">{c.title}</span>
-                <span className="row-sub">{c.by} · {c.note}</span>
-              </div>
-            </a>
-          ))}
-        </div>
+        <CertificateGrid certificates={CERTIFICATES} />
       </section>
     </Page>
   );

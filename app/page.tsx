@@ -19,18 +19,17 @@ export default function Home() {
               <span className="identity-name">{NAME}</span>
               <span className="identity-role">{ROLE} · {LOCATION}</span>
             </div>
-            <p className="lead" style={{ margin: 0 }}>
+            <p className="lead" style={{ margin: 0, marginBottom: 16 }}>
               {INTRO} <Link href="/about" className="underline">More about me</Link>
             </p>
+            <div className="niche">
+              <span className="label">Current niche</span>
+              <span className="chip chip-dark"><span className="dot" />{NICHE.primary}</span>
+              {NICHE.secondary.map((n) => (
+                <span key={n} className="chip chip-light">{n}</span>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <div className="niche">
-          <span className="label">Current niche</span>
-          <span className="chip chip-dark"><span className="dot" />{NICHE.primary}</span>
-          {NICHE.secondary.map((n) => (
-            <span key={n} className="chip chip-light">{n}</span>
-          ))}
         </div>
 
         <div className="metrics">
