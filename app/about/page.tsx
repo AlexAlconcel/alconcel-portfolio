@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <Page>
-      <div className="stack-v gap-32">
+      <div className="stack-v gap-8">
         <PageHeader back={{ href: "/", label: "Home" }} title="About me" />
 
         <section className="stack-v gap-24">
