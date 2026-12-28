@@ -1,6 +1,6 @@
 // Edit this file to update the site. Empty strings show as placeholders.
 export const site = {
-  name: "John Rex T. Partoza",
+  name: "Alexander Alconcel",
   email: "alexanderalconcel5@gmail.com",
   github: "https://github.com/AlexAlconcel",
   facebook: "https://www.facebook.com/Poisede/",
@@ -9,7 +9,7 @@ export const site = {
   resume: "/resume.pdf",
   photo: "/photo.jpg",
   years: "2023 – 2027",
-  location: "Davao City, Philippines",
+  location: "General Trias, Cavite",
 };
 
 export const projects = [

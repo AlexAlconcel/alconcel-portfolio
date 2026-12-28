@@ -12,36 +12,36 @@ export default function Page() {
     <MotionConfig reducedMotion="user">
       <Nav />
       <main>
-        <section id="home" className="relative min-h-screen overflow-hidden pt-20">
+        <section id="home" className="relative flex min-h-screen items-center overflow-hidden">
           {/* Background 3D Project Cards */}
-          <div aria-hidden className="absolute inset-0 flex items-center justify-center gap-6 opacity-50 [perspective:1200px]">
+          <div aria-hidden className="absolute inset-0 flex items-center justify-center gap-6 opacity-30 [perspective:1200px]">
             {wall.map((p, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, rotateY: (2 - i) * 15 }}
-                animate={{ opacity: 0.5, rotateY: (2 - i) * 15 }}
+                animate={{ opacity: 0.3, rotateY: (2 - i) * 15 }}
                 transition={{ delay: i * 0.1, duration: 0.8 }}
-                className="w-72 shrink-0"
+                className="w-64 shrink-0 md:w-80"
                 style={{ transform: `rotateY(${(2 - i) * 15}deg) translateZ(${Math.abs(2 - i) * -50}px)` }}
               >
-                <Shot src={p.image} label={p.name} className="h-48 w-full" />
+                <Shot src={p.image} label={p.name} className="h-40 w-full md:h-52" />
               </motion.div>
             ))}
           </div>
 
           {/* Main Content */}
-          <div className="wrap relative z-10 grid gap-12 py-20 md:grid-cols-[1fr_1.2fr] md:items-center md:py-32">
+          <div className="wrap relative z-10 grid w-full gap-12 py-20 md:grid-cols-[1fr_auto] md:items-center">
             {/* Left Side - Text Content */}
             <div className="space-y-6">
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="text-sm uppercase tracking-wider text-muted"
+                className="text-xs uppercase tracking-wider text-muted"
               >
-                Hi, I'm John Rex T. Partoza
+                Hi, I'm {site.name}
               </motion.p>
-              <h1 className="font-display text-6xl leading-[0.95] tracking-tight md:text-7xl lg:text-8xl">
+              <h1 className="font-display text-5xl leading-[0.95] tracking-tight md:text-7xl lg:text-8xl">
                 {["Full Stack", "Developer"].map((l, i) => (
                   <span key={l} className="block overflow-hidden pb-2">
                     <motion.span
@@ -77,7 +77,7 @@ export default function Page() {
             </div>
 
             {/* Right Side - Photo with Info Cards */}
-            <div className="relative flex items-center justify-center">
+            <div className="relative mx-auto flex h-[500px] w-[350px] items-center justify-center md:mx-0 md:h-[550px] md:w-[400px]">
               {/* Floating Photo */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -85,15 +85,15 @@ export default function Page() {
                 transition={{ delay: 0.3, duration: 0.8 }}
                 className="relative z-20"
               >
-                <div className="relative h-[420px] w-[320px] md:h-[500px] md:w-[380px]">
+                <div className="relative h-[380px] w-[290px] md:h-[450px] md:w-[340px]">
                   {site.photo ? (
                     <img
                       src={site.photo}
                       alt={site.name}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                       style={{
-                        clipPath: "polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)",
-                        filter: "drop-shadow(0 25px 50px rgba(0, 0, 0, 0.5))"
+                        clipPath: "polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%)",
+                        filter: "drop-shadow(0 25px 50px rgba(0, 0, 0, 0.6))"
                       }}
                     />
                   ) : (
@@ -109,7 +109,7 @@ export default function Page() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.8, duration: 0.6 }}
-                className="absolute right-0 top-20 z-30 rounded-lg border border-line bg-panel/90 px-4 py-3 backdrop-blur-sm md:right-10"
+                className="absolute right-0 top-10 z-30 rounded-lg border border-line bg-panel/95 px-4 py-2.5 backdrop-blur-sm"
               >
                 <p className="text-xs text-muted">Status</p>
                 <p className="flex items-center gap-2 text-sm font-medium">
@@ -118,28 +118,17 @@ export default function Page() {
                 </p>
               </motion.div>
 
-              {/* Location Card - Bottom Right */}
+              {/* Bio Card - Bottom */}
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1, duration: 0.6 }}
-                className="absolute bottom-32 right-0 z-30 rounded-lg border border-line bg-panel/90 px-4 py-3 backdrop-blur-sm md:right-10"
-              >
-                <p className="text-xs text-muted">Based in</p>
-                <p className="text-sm font-medium">{site.location || "Davao City, Philippines"}</p>
-              </motion.div>
-
-              {/* Bio Card - Bottom Left */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.2, duration: 0.6 }}
-                className="absolute bottom-10 left-0 z-30 max-w-xs rounded-lg border border-line bg-panel/90 px-5 py-4 backdrop-blur-sm md:left-auto md:right-0"
+                className="absolute -bottom-5 left-0 z-30 max-w-sm rounded-lg border border-line bg-panel/95 px-5 py-4 backdrop-blur-sm"
               >
                 <p className="text-sm leading-relaxed text-muted">
-                  "Full-stack developer in Davao City, Philippines — building thoughtful and impactful web, mobile, and desktop applications."
+                  "Full-stack developer in {site.location} — building thoughtful and impactful web, mobile, and desktop applications."
                 </p>
-                <p className="mt-2 font-display text-lg italic">John Rex</p>
+                <p className="mt-2 font-display text-base italic">{site.name.split(' ')[0]} {site.name.split(' ')[1]}</p>
               </motion.div>
             </div>
           </div>
