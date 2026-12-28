@@ -23,7 +23,7 @@ export const NICHE = {
 };
 
 export const METRICS = [
-  { value: "02", label: "Projects shipped" },
+  { value: "05", label: "Projects shipped" },
   { value: "2023", label: "Started coding" },
   { value: "BSIT", label: "Current study" },
 ];
@@ -215,6 +215,90 @@ export const PROJECTS: Project[] = [
     ],
     techStack: [
       { category: "Frontend", items: ["Next.js", "TypeScript", "Tailwind CSS", "JavaScript"] },
+    ],
+  },
+  {
+    slug: "cvsu-unifit",
+    kind: "personal",
+    title: "CvSU Unifit",
+    summary: "University Fitness and Wellness Management System",
+    tag: "Web app",
+    images: [
+      "/projects/unifit-1.png",
+      "/projects/unifit-2.png",
+      "/projects/unifit-3.png",
+      "/projects/unifit-4.png",
+      "/projects/unifit-5.png"
+    ],
+    details: [
+      "A comprehensive fitness and wellness management system designed for Cavite State University, helping students and staff track their fitness journey and wellness activities.",
+    ],
+    features: [
+      "User fitness tracking",
+      "Workout scheduling",
+      "Wellness activity monitoring",
+      "Progress reports",
+      "User management",
+    ],
+    techStack: [
+      { category: "Frontend", items: ["HTML", "CSS", "JavaScript"] },
+      { category: "Backend", items: ["PHP", "MySQL"] },
+    ],
+  },
+  {
+    slug: "pst-express",
+    kind: "personal",
+    title: "PST Express",
+    summary: "Express Delivery and Logistics Management Platform",
+    tag: "Web app",
+    images: [
+      "/projects/pst-1.png",
+      "/projects/pst-2.png",
+      "/projects/pst-3.png",
+      "/projects/pst-4.png",
+      "/projects/pst-5.png"
+    ],
+    details: [
+      "A logistics management platform for express delivery services, streamlining package tracking, delivery scheduling, and customer management.",
+    ],
+    features: [
+      "Package tracking",
+      "Delivery scheduling",
+      "Customer management",
+      "Route optimization",
+      "Real-time updates",
+    ],
+    techStack: [
+      { category: "Frontend", items: ["HTML", "CSS", "JavaScript", "Bootstrap"] },
+      { category: "Backend", items: ["PHP", "MySQL"] },
+    ],
+  },
+  {
+    slug: "driftwood-coffee",
+    kind: "personal",
+    title: "Driftwood Coffee Shop",
+    summary: "Modern Coffee Shop Website with Menu and Ordering System",
+    tag: "Website",
+    images: [
+      "/projects/coffee-1.png",
+      "/projects/coffee-2.png",
+      "/projects/coffee-3.png",
+      "/projects/coffee-4.png",
+      "/projects/coffee-5.png",
+      "/projects/coffee-6.png"
+    ],
+    details: [
+      "A modern, responsive website for Driftwood Coffee Shop featuring an interactive menu, online ordering system, and information about the coffee shop's story and offerings.",
+    ],
+    features: [
+      "Interactive menu display",
+      "Online ordering system",
+      "About and location pages",
+      "Contact form",
+      "Responsive design",
+    ],
+    techStack: [
+      { category: "Frontend", items: ["HTML", "CSS", "JavaScript", "Bootstrap"] },
     ],
   },
 ];
