@@ -6,7 +6,7 @@ export const site = {
   facebook: "https://www.facebook.com/Poisede/",
   linkedin: "https://www.linkedin.com/in/alexander-alconcel-a1016a3b4/",
   instagram: "https://www.instagram.com/_pslxndr/",
-  resume: "/resume.pdf",
+  resume: "/Alconcel_CV.pdf",
   photo: "/photo.png",
   years: "2023 – 2027",
   location: "General Trias, Cavite",

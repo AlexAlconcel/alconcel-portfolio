@@ -30,15 +30,15 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/resume.pdf";
-    link.download = "Alexander_Alconcel_Resume.pdf";
+    link.href = "/Alconcel_CV.pdf";
+    link.download = "Alconcel_CV.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
   const handleView = () => {
-    window.open("/resume.pdf", "_blank");
+    window.open("/Alconcel_CV.pdf", "_blank");
   };
 
   return (
