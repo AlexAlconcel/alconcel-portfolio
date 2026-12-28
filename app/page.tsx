@@ -11,7 +11,7 @@ export default function Home() {
   
   return (
     <Page>
-      <section className="stack-v gap-40">
+      <section className="stack-v gap-32">
         <div className="hero-section">
           <img src="/photo.png" alt={NAME} className="avatar-large" />
           <div className="hero-content">
@@ -43,8 +43,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" className="stack-v gap-72">
-        <div className="stack-v gap-24">
+      <section id="work" className="stack-v gap-16">
+        <div className="stack-v gap-16">
           <div className="section-head">
             <h2 className="label">Projects</h2>
             <span className="count">{pad(PROJECTS.length)}</span>
@@ -68,7 +68,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="stack-v gap-24">
+      <section className="stack-v gap-16">
         <div className="section-head">
           <h2 className="label">GitHub Activity</h2>
           <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noreferrer" className="count">View profile</a>
@@ -76,7 +76,7 @@ export default function Home() {
         <GitHubContributions username={GITHUB_USERNAME} />
       </section>
 
-      <section className="stack-v gap-24">
+      <section className="stack-v gap-16">
         <div className="section-head">
           <h2 className="label">Stack</h2>
           <Link href="/stack" className="count">View all</Link>

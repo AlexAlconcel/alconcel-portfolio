@@ -14,9 +14,9 @@ export default function StackPage() {
         intro="The tools and technologies I use to build web applications." 
       />
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "56px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "40px" }}>
         {STACK.map((g) => (
-          <section key={g.category} className="stack-v gap-24">
+          <section key={g.category} className="stack-v gap-16">
             <h2 className="label">{g.category}</h2>
             <div className="stack-v">
               {g.items.map((item) => (

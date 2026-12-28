@@ -9,7 +9,7 @@ export default function AboutPage() {
     <Page>
       <PageHeader back={{ href: "/", label: "Home" }} title="About me" />
 
-      <section className="stack-v gap-32">
+      <section className="stack-v gap-24">
         <div className="identity">
           <img src="/photo.png" alt={NAME} className="avatar" />
           <div className="stack-v" style={{ gap: 2 }}>
@@ -18,7 +18,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="stack-v gap-16">
+        <div className="stack-v gap-12">
           {ABOUT_INTRO.map((p, i) => (
             <p key={i} className="lead">{p}</p>
           ))}
@@ -29,11 +29,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="stack-v gap-24">
+      <section className="stack-v gap-16">
         <h2 className="label">Experience</h2>
         <div className="stack-v">
           {WORK.map((w) => (
-            <div key={w.role} className="stack-v gap-16" style={{ padding: "24px 0", borderTop: "1px solid var(--line)" }}>
+            <div key={w.role} className="stack-v gap-12" style={{ padding: "20px 0", borderTop: "1px solid var(--line)" }}>
               <div className="section-head">
                 <span className="row-title">{w.role} <span style={{ color: "var(--muted)" }}>· {w.company}</span></span>
                 <span className="count">{w.period}</span>
@@ -45,7 +45,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="stack-v gap-24">
+      <section className="stack-v gap-16">
         <h2 className="label">Certificates</h2>
         <div className="stack-v">
           {CERTIFICATES.map((c) => (

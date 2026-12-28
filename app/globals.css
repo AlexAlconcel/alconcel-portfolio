@@ -154,7 +154,7 @@ button { font: inherit; }
 .status { display: flex; align-items: center; gap: 8px; }
 
 .main { flex: 1; min-width: 0; display: flex; justify-content: center; padding: 104px 56px 96px; }
-.column { width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 112px; }
+.column { width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 64px; }
 
 /* ---------- typography ---------- */
 
@@ -722,7 +722,7 @@ a.row:hover .thumb {
   .sidebar.is-open { transform: none; }
   .sidebar-close { display: inline-flex; }
   .main { padding: 48px 24px 72px; }
-  .column { gap: 72px; }
+  .column { gap: 48px; }
   .metrics { gap: 16px; }
   .metric-value { font-size: 24px; }
   .metric-label { font-size: 13px; }
