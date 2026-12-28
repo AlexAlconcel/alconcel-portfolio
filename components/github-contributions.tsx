@@ -83,8 +83,8 @@ export function GitHubContributions({ username }: { username: string }) {
     return () => clearInterval(interval);
   }, [username]);
 
-  // Use green theme for both light and dark modes
-  const gitHubTheme = isDarkMode ? 'green' : 'default';
+  // Use default (light mode green) theme for both light and dark modes
+  const gitHubTheme = 'default';
   
   // Add timestamp to force fresh load - updates every 6 hours
   const cacheTimestamp = Math.floor(Date.now() / (1000 * 60 * 60 * 6));
