@@ -11,7 +11,7 @@ export default function Home() {
   
   return (
     <Page>
-      <section className="stack-v gap-32">
+      <section className="stack-v gap-24">
         <div className="hero-section">
           <img src="/photo.png" alt={NAME} className="avatar-large" />
           <div className="hero-content">
