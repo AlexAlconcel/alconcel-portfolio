@@ -29,6 +29,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       />
 
       <div className="stack-v gap-72">
+        {/* Overview Section - Moved to top */}
+        {project.details?.length ? (
+          <section className="stack-v gap-24">
+            <h2 className="label">Overview</h2>
+            <div className="stack-v gap-16">
+              {project.details.map((p, i) => (
+                <p key={i} className="lead">{p}</p>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {/* Project Link and Tag */}
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", padding: "20px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
           {project.tag && <span className="chip chip-light">{project.tag}</span>}
@@ -47,17 +59,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <ProjectCarousel images={project.images} projectName={project.title} />
           </section>
         )}
-
-        {project.details?.length ? (
-          <section className="stack-v gap-24">
-            <h2 className="label">Overview</h2>
-            <div className="stack-v gap-16">
-              {project.details.map((p, i) => (
-                <p key={i} className="lead">{p}</p>
-              ))}
-            </div>
-          </section>
-        ) : null}
 
         {project.features?.length ? (
           <section className="stack-v gap-24">
