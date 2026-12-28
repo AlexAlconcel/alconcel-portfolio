@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Links" };
 
 function LinkRows({ title, items }: { title: string; items: LinkItem[] }) {
   return (
-    <section className="stack-v gap-16">
+    <section className="stack-v gap-24">
       <h2 className="label">{title}</h2>
       <div className="stack-v">
         {items.map((l) => {

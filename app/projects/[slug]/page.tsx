@@ -28,9 +28,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         intro={project.summary}
       />
 
-      <div className="stack-v gap-40">
+      <div className="stack-v gap-72">
         {/* Project Link and Tag */}
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", padding: "16px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", padding: "20px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
           {project.tag && <span className="chip chip-light">{project.tag}</span>}
           {project.href && (
             <a href={project.href} target="_blank" rel="noreferrer" className="chip chip-dark" style={{ textDecoration: "none" }}>
@@ -42,30 +42,32 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {/* Project Screenshots Carousel */}
         {project.images && project.images.length > 0 && (
-          <section className="stack-v gap-16">
+          <section className="stack-v gap-24">
             <h2 className="label">Screenshots</h2>
             <ProjectCarousel images={project.images} projectName={project.title} />
           </section>
         )}
 
         {project.details?.length ? (
-          <section className="stack-v gap-16">
+          <section className="stack-v gap-24">
             <h2 className="label">Overview</h2>
-            {project.details.map((p, i) => (
-              <p key={i} className="lead">{p}</p>
-            ))}
+            <div className="stack-v gap-16">
+              {project.details.map((p, i) => (
+                <p key={i} className="lead">{p}</p>
+              ))}
+            </div>
           </section>
         ) : null}
 
         {project.features?.length ? (
-          <section className="stack-v gap-16">
+          <section className="stack-v gap-24">
             <h2 className="label">Features</h2>
             <ul className="bullets">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>
           </section>
         ) : null}
 
         {project.techStack?.length ? (
-          <section className="stack-v gap-16">
+          <section className="stack-v gap-24">
             <h2 className="label">Built with</h2>
             <div className="stack-v">
               {project.techStack.map((g) => (

@@ -528,12 +528,12 @@ a.row:hover .row-title { text-decoration: underline; text-underline-offset: 3px;
   .sidebar-panel { padding-top: 8px; }
   .sidebar.is-open { transform: none; }
   .sidebar-close { display: inline-flex; }
-  .main { padding: 40px 16px 64px; }
-  .column { gap: 56px; }
-  .metrics { gap: 12px; }
+  .main { padding: 48px 24px 72px; }
+  .column { gap: 72px; }
+  .metrics { gap: 16px; }
   .metric-value { font-size: 24px; }
   .metric-label { font-size: 13px; }
-  .row { gap: 14px; padding: 16px 0; }
+  .row { gap: 16px; padding: 20px 0; }
   .footer { flex-direction: column-reverse; gap: 12px; }
   .footer nav { column-gap: 20px; row-gap: 8px; }
   .kv { grid-template-columns: 1fr; gap: 4px; }
