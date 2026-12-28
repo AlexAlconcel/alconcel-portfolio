@@ -180,6 +180,51 @@ button { font: inherit; }
 .identity-name { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
 .identity-role { font-size: 15px; color: var(--muted); }
 
+/* Hero section with large avatar */
+.hero-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.avatar-large {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: light-dark(#e4e4e2, #222226);
+  flex-shrink: 0;
+  box-shadow: 
+    0 0 0 1px light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06)),
+    0 4px 12px rgba(17, 17, 19, 0.08), 
+    0 12px 32px rgba(17, 17, 19, 0.1);
+}
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .hero-section {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .avatar-large {
+    width: 120px;
+    height: 120px;
+  }
+
+  .hero-content {
+    align-items: center;
+  }
+}
+
 .niche {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);

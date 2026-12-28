@@ -12,17 +12,18 @@ export default function Home() {
   return (
     <Page>
       <section className="stack-v gap-40">
-        <div className="identity">
-          <img src="/photo.png" alt={NAME} className="avatar" />
-          <div className="stack-v" style={{ gap: 2 }}>
-            <span className="identity-name">{NAME}</span>
-            <span className="identity-role">{ROLE} · {LOCATION}</span>
+        <div className="hero-section">
+          <img src="/photo.png" alt={NAME} className="avatar-large" />
+          <div className="hero-content">
+            <div className="stack-v" style={{ gap: 2, marginBottom: 16 }}>
+              <span className="identity-name">{NAME}</span>
+              <span className="identity-role">{ROLE} · {LOCATION}</span>
+            </div>
+            <p className="lead" style={{ margin: 0 }}>
+              {INTRO} <Link href="/about" className="underline">More about me</Link>
+            </p>
           </div>
         </div>
-
-        <p className="lead">
-          {INTRO} <Link href="/about" className="underline">More about me</Link>
-        </p>
 
         <div className="niche">
           <span className="label">Current niche</span>
